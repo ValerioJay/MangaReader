@@ -1,12 +1,14 @@
 # MangaReaderPDF
 
-Lettore di manga da PDF, CBZ, CBR e CB7, installabile come app (PWA): pagine da destra a sinistra, effetto sfoglia, funziona offline.
+**MangaReader**: lettore di manga da PDF, CBZ, CBR e CB7, installabile come app (PWA): pagine da destra a sinistra, effetto sfoglia, funziona offline.
+
+Lingue: italiano, inglese, spagnolo, francese, tedesco, portoghese, giapponese, cinese, coreano, russo. Di base usa la lingua del dispositivo (inglese se non è tra queste); si cambia in Impostazioni → Lingua. Le traduzioni stanno in `js/i18n-data.js` (la frase italiana fa da chiave).
 
 ## Come si usa
 
 1. Apri l'app e scegli **da dove stai leggendo** (telefono, tablet, computer, e-reader): l'app applica le impostazioni adatte.
 2. Premi **Apri un manga** (o trascina il file sulla finestra, sul computer). Si possono scegliere più volumi insieme.
-   Su Android, con l'app installata: da Telegram (o da un'altra app) **Condividi → Manga** apre il file direttamente.
+   Su Android, con l'app installata: da Telegram (o da un'altra app) **Condividi → MangaReader** apre il file direttamente.
 3. Sfoglia toccando i lati della pagina, con lo swipe, con le frecce ← → o la rotellina.
 
 Le impostazioni (⚙) si possono ritoccare a mano: le modifiche rispetto al dispositivo scelto sono segnate con •

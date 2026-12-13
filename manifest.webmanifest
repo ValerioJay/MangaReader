@@ -1,6 +1,6 @@
 {
-  "name": "Lettore Manga",
-  "short_name": "Manga",
+  "name": "MangaReader",
+  "short_name": "MangaReader",
   "description": "Leggi i manga in PDF, CBZ e CBR da destra a sinistra, con l'effetto sfoglia. Funziona offline.",
   "lang": "it",
   "id": "./",
