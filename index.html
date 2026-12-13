@@ -8,14 +8,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Manga">
-<title>Lettore Manga</title>
+<meta name="apple-mobile-web-app-title" content="MangaReader">
+<title>MangaReader</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/app.css">
 <!-- pdf.js 3.11.174 (Mozilla, licenza Apache-2.0), incluso per l'uso offline -->
 <script src="vendor/pdf.min.js" defer></script>
+<script src="js/i18n-data.js" defer></script>
+<script src="js/i18n.js" defer></script>
 <script src="js/presets.js" defer></script>
 <script src="js/sources.js" defer></script>
 <script src="js/library.js" defer></script>
@@ -69,7 +71,7 @@
   <button id="btnHide" title="Nascondi le barre (H)" aria-label="Nascondi le barre"><svg class="ic"><use href="#i-collapse"/></svg></button>
 </div>
 
-<div id="stage">
+<div id="stage" data-pull="Rilascia per tornare alla libreria">
   <div id="book"><div id="base"></div><div id="fx"></div></div>
   <div id="warm"></div>
   <button id="btnZoom">Esci dallo zoom</button>
@@ -103,7 +105,7 @@
         <div class="brand">
           <img class="logo" src="icons/icon.svg" alt="" width="42" height="42">
           <div class="brand-t">
-            <h1>Lettore <span>Manga</span></h1>
+            <h1>Manga<span>Reader</span></h1>
             <span id="libCount">La tua libreria di manga</span>
           </div>
         </div>
@@ -128,14 +130,14 @@
           </div>
         </div>
         <ol class="inst-steps" id="instIOS" hidden>
-          <li><i><svg class="ic"><use href="#i-share"/></svg></i><span>Tocca <b>Condividi</b> nella barra di Safari<small>Se non lo vedi, tocca prima <svg class="ic in"><use href="#i-dots"/></svg> e poi Condividi</small></span></li>
-          <li><i><svg class="ic"><use href="#i-plus-sq"/></svg></i><span>Scorri e scegli <b>Aggiungi alla schermata Home</b></span></li>
-          <li><i><svg class="ic"><use href="#i-check"/></svg></i><span>Tocca <b>Aggiungi</b> in alto a destra: l'icona «Manga» comparirà sulla Home</span></li>
+          <li><i><svg class="ic"><use href="#i-share"/></svg></i><span data-t>Tocca <b>Condividi</b> nella barra di Safari<small>Se non lo vedi, tocca prima <svg class="ic in"><use href="#i-dots"/></svg> e poi Condividi</small></span></li>
+          <li><i><svg class="ic"><use href="#i-plus-sq"/></svg></i><span data-t>Scorri e scegli <b>Aggiungi alla schermata Home</b></span></li>
+          <li><i><svg class="ic"><use href="#i-check"/></svg></i><span data-t>Tocca <b>Aggiungi</b> in alto a destra: l'icona «MangaReader» comparirà sulla Home</span></li>
         </ol>
         <p class="mut small inst-note" id="instNote" hidden>L'hai aperto dentro Telegram o un'altra app? Aprilo prima in Safari: solo da lì si può aggiungere.</p>
         <ol class="inst-steps" id="instMenu" hidden>
-          <li><i><svg class="ic"><use href="#i-dots-v"/></svg></i><span>Apri il menu <b>⋮</b> del browser</span></li>
-          <li><i><svg class="ic"><use href="#i-download"/></svg></i><span>Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b></span></li>
+          <li><i><svg class="ic"><use href="#i-dots-v"/></svg></i><span data-t>Apri il menu <b>⋮</b> del browser</span></li>
+          <li><i><svg class="ic"><use href="#i-download"/></svg></i><span data-t>Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b></span></li>
         </ol>
         <div class="inst-act">
           <button id="instGo" class="primary" hidden><svg class="ic"><use href="#i-download"/></svg>Installa</button>
@@ -249,7 +251,7 @@
       </div>
     </div>
     <h3 id="bmListTitle">In questo volume</h3>
-    <div id="bmList"></div>
+    <div id="bmList" data-empty="Nessun segnalibro. Salvane uno con il pulsante qui sopra."></div>
   </form>
 </dialog>
 
@@ -264,6 +266,10 @@
     <div id="devices" class="devices"></div>
 
     <div id="settings">
+      <h3>Lingua</h3>
+      <div class="row"><label for="s-lang" id="langLbl">Lingua dell'app</label>
+        <select id="s-lang"></select></div>
+
       <h3>Lettura</h3>
       <div class="row"><label for="s-rtl">Senso di lettura</label>
         <select id="s-rtl" data-k="rtl">

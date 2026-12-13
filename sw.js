@@ -1,10 +1,10 @@
 // Service worker: tiene l'app in cache così si apre anche senza internet.
 // Cambia VERSION a ogni rilascio per far scaricare i file nuovi.
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE = 'manga-reader-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/presets.js', 'js/sources.js', 'js/library.js', 'js/app.js',
+  'js/i18n-data.js', 'js/i18n.js', 'js/presets.js', 'js/sources.js', 'js/library.js', 'js/app.js',
   'vendor/pdf.min.js', 'vendor/pdf.worker.min.js',
   'vendor/libarchive/libarchive.js', 'vendor/libarchive/worker-bundle.js', 'vendor/libarchive/libarchive.wasm',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
