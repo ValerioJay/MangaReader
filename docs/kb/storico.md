@@ -16,3 +16,4 @@ Tutte le PR sono state unite in `main` (date del merge).
 | 10 | v10 | 2026-12-11 | Invito a installare, importa cartella/ZIP con avanzamento, cerca e ordina, guida ai gesti, swipe in basso per chiudere, opzioni con pressione lunga. |
 | 11 | v11 | 2026-12-11 | Zoom del browser bloccato fuori dal lettore. |
 | 12 | v12 | 2026-12-13 | Nome «MangaReader» (prima «Lettore Manga»), 10 lingue con quella del dispositivo come predefinita. |
+| 14 | v13 | – | Traduzione dei balloon: file `.json` da ＋ Aggiungi, italiano sopra le nuvolette, pulsante 文A (tasto I). |

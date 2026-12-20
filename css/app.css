@@ -97,6 +97,27 @@ body.immersive #btnPanels { bottom: max(12px, env(safe-area-inset-bottom)); opac
 body.immersive #btnPanels .txt { display: none; }
 body.immersive #btnPanels.on { opacity: .9; }
 body.home #btnPanels, body.no-panels #btnPanels { display: none; }
+/* traduzione dei balloon: pulsante in basso a sinistra, testo sopra le nuvolette */
+#btnTr { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: 12px; z-index: 5;
+  display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 0 14px; opacity: .8;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+#btnTr[hidden], body.home #btnTr { display: none; }
+#btnTr .ico { font-weight: 700; font-size: .95em; letter-spacing: -.02em; }
+#btnTr.on { color: var(--acc); border-color: var(--acc); opacity: 1; }
+body.immersive #btnTr { bottom: max(12px, env(safe-area-inset-bottom)); opacity: .45; }
+body.immersive #btnTr .txt { display: none; }
+body.immersive #btnTr.on { opacity: .9; }
+.trl { position: absolute; top: 0; height: 100%; pointer-events: none; }
+.trl.full { left: 0; width: 100%; } .trl.l { left: 0; width: 50%; } .trl.r { left: 50%; width: 50%; }
+.trp { position: absolute; overflow: hidden; container-type: size; }
+.trb { position: absolute; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  box-sizing: border-box; padding: 0 .12em; background: #fff; color: #111; border-radius: .7em;
+  text-align: center; text-transform: uppercase;
+  font: 700 calc(var(--fs, 1.5) * var(--k, 1) * 1cqh)/1.08 "Comic Neue", "Chalkboard SE", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+  letter-spacing: -.01em; }
+/* parole intere (niente trattini): se una parola non ci sta, il carattere si rimpicciolisce (shrinkTr) */
+.trb > span { display: block; width: 100%; word-break: keep-all; overflow-wrap: normal; }
+.trb.brk > span { word-break: normal; overflow-wrap: anywhere; }
 body.immersive.tap-halves:not(.home) #btnShow { display: inline-flex; }
 
 /* home e libreria */
@@ -311,7 +332,7 @@ button.chip .ic { width: 17px; height: 17px; }
 #slider { height: 32px; }
 #label { font-size: 13px; }
 #btnShow { border-radius: 50%; width: 42px; height: 42px; padding: 0; }
-#btnPanels { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+#btnPanels, #btnTr { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   background: color-mix(in srgb, var(--bar) 78%, transparent); border-color: var(--btn-b); }
 
 /* ---------- home ---------- */

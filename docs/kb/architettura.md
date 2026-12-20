@@ -11,6 +11,7 @@ PWA statica: niente build, niente npm, niente framework. Variabili globali, `'us
 - `js/presets.js`: `GLOBAL_DEFAULTS`, `PRESETS` (phone, tablet, desktop, eink), `detectDevice()`.
 - `js/i18n.js`, `js/i18n-data.js`: vedi [lingue-impostazioni.md](lingue-impostazioni.md).
 - `css/app.css`, `sw.js` (service worker), `manifest.webmanifest` (con `share_target`), `icons/`, `vendor/` (pdf.js 3.11.174, libarchive.js 2.0.2 in WASM), `.nojekyll`.
+- `tools/traduzione/`: strumenti per preparare i file di traduzione dei balloon (non fanno parte dell'app), vedi il loro `LEGGIMI.md`.
 
 ## Stato principale (`js/app.js`)
 - `cfg = {device, global, over[device]}` salvato in `mr.cfg`. `effective()` = opzioni del preset + ritocchi del dispositivo + opzioni globali.
@@ -28,3 +29,5 @@ PWA statica: niente build, niente npm, niente framework. Variabili globali, `'us
 | `mr.guide` | guida ai gesti già vista |
 | `mr.inst` | invito a installare (`never`, `installed` o data del rinvio) |
 | `mr.lang` | lingua scelta |
+| `mr.trOn` | traduzione dei balloon visibile (`1`) o testo originale (`0`) |
+| `mr.tr.<id>` | traduzione di un volume che non è nella libreria (di solito sta nel campo `tr` del record IndexedDB) |
