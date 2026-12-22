@@ -3179,5 +3179,104 @@ const I18N_DATA = {
 "第{n}卷",
 "{n}권",
 "Т. {n}"
+],
+"Traduzione dei balloon (I)": [
+"Speech bubble translation (I)",
+"Traducción de los bocadillos (I)",
+"Traduction des bulles (I)",
+"Übersetzung der Sprechblasen (I)",
+"Tradução dos balões (I)",
+"吹き出しの翻訳 (I)",
+"对话框翻译 (I)",
+"말풍선 번역 (I)",
+"Перевод реплик (I)"
+],
+"Traduzione dei balloon": [
+"Speech bubble translation",
+"Traducción de los bocadillos",
+"Traduction des bulles",
+"Übersetzung der Sprechblasen",
+"Tradução dos balões",
+"吹き出しの翻訳",
+"对话框翻译",
+"말풍선 번역",
+"Перевод реплик"
+],
+"Tradotto": [
+"Translated",
+"Traducido",
+"Traduit",
+"Übersetzt",
+"Traduzido",
+"翻訳",
+"译文",
+"번역",
+"Перевод"
+],
+"Originale": [
+"Original",
+"Original",
+"Original",
+"Original",
+"Original",
+"原文",
+"原文",
+"원문",
+"Оригинал"
+],
+"Traduzione attiva": [
+"Translation on",
+"Traducción activada",
+"Traduction activée",
+"Übersetzung an",
+"Tradução ativada",
+"翻訳を表示中",
+"已显示译文",
+"번역 표시 중",
+"Перевод включён"
+],
+"Testo originale": [
+"Original text",
+"Texto original",
+"Texte original",
+"Originaltext",
+"Texto original",
+"原文を表示中",
+"已显示原文",
+"원문 표시 중",
+"Оригинальный текст"
+],
+"non è un file di traduzione di MangaReader": [
+"this is not a MangaReader translation file",
+"no es un archivo de traducción de MangaReader",
+"ce n'est pas un fichier de traduction MangaReader",
+"das ist keine MangaReader-Übersetzungsdatei",
+"não é um arquivo de tradução do MangaReader",
+"MangaReader の翻訳ファイルではありません",
+"不是 MangaReader 的翻译文件",
+"MangaReader 번역 파일이 아닙니다",
+"это не файл перевода MangaReader"
+],
+"Non trovo il manga di questa traduzione: aprilo e poi aggiungi di nuovo il file": [
+"I can't find the manga for this translation: open it, then add the file again",
+"No encuentro el manga de esta traducción: ábrelo y vuelve a añadir el archivo",
+"Je ne trouve pas le manga de cette traduction : ouvrez-le, puis ajoutez à nouveau le fichier",
+"Ich finde den Manga zu dieser Übersetzung nicht: Öffne ihn und füge die Datei dann erneut hinzu",
+"Não encontro o mangá desta tradução: abra-o e depois adicione o arquivo de novo",
+"この翻訳のマンガが見つかりません。マンガを開いてから、もう一度ファイルを追加してください",
+"找不到这个翻译对应的漫画：请先打开漫画，再重新添加文件",
+"이 번역의 만화를 찾을 수 없어요. 만화를 연 다음 파일을 다시 추가하세요",
+"Не нахожу мангу для этого перевода: откройте её и добавьте файл ещё раз"
+],
+"Traduzione aggiunta a «{n}»": [
+"Translation added to “{n}”",
+"Traducción añadida a «{n}»",
+"Traduction ajoutée à « {n} »",
+"Übersetzung zu „{n}“ hinzugefügt",
+"Tradução adicionada a “{n}”",
+"「{n}」に翻訳を追加しました",
+"已为「{n}」添加翻译",
+"「{n}」에 번역을 추가했어요",
+"Перевод добавлен к «{n}»"
 ]
 };

@@ -49,9 +49,14 @@ successivo se l'hai finito); ogni copertina mostra pagina e percentuale, «Nuovo
 **Serie**: i volumi con lo stesso nome e un numero («Naruto Vol. 1», «Naruto v02», «Naruto 3») si raggruppano nella
 libreria; a fine volume compare il successivo, se è nella libreria.
 
+**Traduzione dei balloon**: per un manga in inglese si può aggiungere un file di traduzione (`.json`, per esempio
+«Nome del manga.it.json», preparato da Claude). Si aggiunge da **＋ Aggiungi** come un manga, anche insieme al PDF:
+l'app lo collega al volume con lo stesso nome (o a quello aperto, se ha le stesse pagine) e scrive l'italiano sopra
+le nuvolette. Il pulsante **文A** in basso a sinistra (o I) passa dalla traduzione al testo originale.
+
 **Tasti** (computer): ← → sfoglia · spazio / PgGiù avanti · Home / Fine · F schermo intero · H barre ·
 D senso di lettura · P pagine singole/doppie · C copertina · S impostazioni · L libreria · O apri · Ctrl+rotellina zoom ·
-V vignette · T miniature · B segnalibri · N filtri.
+V vignette · T miniature · B segnalibri · N filtri · I traduzione.
 
 ## Pubblicarla
 

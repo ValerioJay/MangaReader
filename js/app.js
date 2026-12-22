@@ -68,6 +68,7 @@ async function openSource(id, name, make, keep) {
     document.body.classList.remove('home');
     if (S.opt.hideBars) document.body.classList.add('immersive');
     buildSpreads();
+    await loadTr(id);
     const saved = Math.min(+localStorage.getItem('mr.pos.' + id) || 0, sizes.length - 1);
     S.cur = Math.max(0, spreadOf(saved));
     document.title = stripExt(name) + ' — MangaReader';
@@ -229,11 +230,12 @@ function pageImg(p, cls) {
 }
 function makeView(si) {
   const v = el('div', 'view'), sp = S.spreads[si];
-  if (sp.length === 1) v.append(pageImg(sp[0], 'full'));
+  const add = (p, cls) => { v.append(pageImg(p, cls)); const t = trLayer(p, cls); if (t) v.append(t); };
+  if (sp.length === 1) add(sp[0], 'full');
   else {
     const [a, b] = sp, left = S.opt.rtl ? b : a, right = S.opt.rtl ? a : b;
     v.classList.add('dbl');
-    v.append(pageImg(left, 'l'), pageImg(right, 'r'));
+    add(left, 'l'); add(right, 'r');
   }
   return v;
 }
@@ -254,6 +256,7 @@ function layout() {
   let h = H, w = h * aspect;
   if (w > W) { w = W; h = w / aspect; }
   book.style.width = w + 'px'; book.style.height = h + 'px';
+  document.querySelectorAll('.trl').forEach(fitTr);
   if (PM.on) panelZoom(false);
   else { clampZoom(); applyZoom(); }
 }
@@ -265,6 +268,7 @@ function show() {
   fx.replaceChildren();
   book.classList.remove('clip');
   base.replaceChildren(makeView(S.cur));
+  shrinkTr(base);
   updateUI();
   showTitle();
   ensureAround();
@@ -651,6 +655,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'End') goTo(S.spreads.length - 1);
   else if (k === 'Escape') { if (endShown()) hideEnd(); else if ($('thumbs').hidden) resetZoom(); else closeThumbs(); }
   else if (k === 'v') togglePanels();
+  else if (k === 'i' && TR.map) toggleTr();
   else if (k === 't') toggleThumbs();
   else if (k === 'b') openBookmarks();
   else if (k === 'n') toggleFilter();
@@ -1324,7 +1329,10 @@ $('fileDir').onchange = e => {
 // un file: lo apro. Più file, una cartella o uno ZIP pieno di manga: li importo tutti nella libreria.
 async function openMany(files, bulk) {
   files = files.filter(Boolean);
-  if (!files.length) return;
+  const trs = files.filter(f => isTrName(f.name));
+  files = files.filter(f => !isTrName(f.name));
+  if (!files.length) { for (const f of trs) await importTr(f); return; }
+  if (trs.length) { await openMany(files, bulk); for (const f of trs) await importTr(f); return; }
   const items = [];
   for (const f of files) {
     if (/\.zip$/i.test(f.name)) {
@@ -1440,6 +1448,7 @@ if (!document.fullscreenEnabled) { $('btnFull').classList.add('nofs'); $('btnHom
 $('btnHide').onclick = $('btnShow').onclick = toggleBars;
 $('btnZoom').onclick = () => { smoothZoom(); resetZoom(); };
 $('btnPanels').onclick = togglePanels;
+$('btnTr').onclick = toggleTr;
 $('btnFirst').onclick = () => goTo(0);
 $('btnLast').onclick = () => goTo(S.spreads.length - 1);
 $('slider').oninput = e => { if (!S.anim) { S.cur = +e.target.value; show(); } };
@@ -1461,7 +1470,7 @@ if ('launchQueue' in window) {
   });
 }
 // versione dell'app (la stessa di sw.js): si vede in fondo alla home e nelle impostazioni
-const APP_VERSION = 'v12';
+const APP_VERSION = 'v13';
 document.querySelectorAll('.appver').forEach(x => x.textContent = T('Versione') + ' ' + APP_VERSION);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // quando arriva una versione nuova: se non stai leggendo ricarico subito, se no te lo dico
@@ -1788,6 +1797,131 @@ $('btnBmDel').onclick = () => {
   bmSet(bmGet().filter(b => !bmSame(b, bmCur))); $('bmDlg').close(); toast(T('Segnalibro tolto'));
 };
 $('btnMark').onclick = openBookmarks;
+
+// ---------- traduzione dei balloon ----------
+// Un file .json (preparato a parte, per esempio da Claude) dice per ogni pagina dove stanno i balloon
+// e cosa scriverci: {mangareader:'traduzione', v:1, lingua, file, pagine, p:{"3":[{b:[x,y,w,h], f, t}]}}.
+// b = riquadro da coprire e f = altezza delle lettere, in frazioni della pagina intera (prima del
+// ritaglio dei margini); t = testo tradotto. Si aggiunge da ＋ Aggiungi come un manga e resta nella
+// libreria insieme al volume (campo tr del record) o, se il volume non è nella libreria, in mr.tr.<id>.
+// Il pulsante in basso a sinistra (o il tasto I) passa dalla traduzione al testo originale.
+const TR = { on: localStorage.getItem('mr.trOn') !== '0', map: null, lang: '' };
+const isTrName = n => /\.json$/i.test(n || '');
+
+async function loadTr(id) {
+  TR.map = null; TR.lang = '';
+  let doc = null;
+  try { const rec = await Library.get(id); doc = rec && rec.tr; } catch {}
+  if (!doc) try { doc = JSON.parse(localStorage.getItem('mr.tr.' + id) || 'null'); } catch {}
+  if (doc && doc.p) { TR.map = doc.p; TR.lang = doc.lingua || ''; }
+  updTrBtn();
+}
+function updTrBtn() {
+  const b = $('btnTr');
+  b.hidden = !TR.map;
+  b.classList.toggle('on', !!TR.map && TR.on);
+  b.setAttribute('aria-pressed', TR.on ? 'true' : 'false');
+  b.querySelector('.txt').textContent = TR.on ? T('Tradotto') : T('Originale');
+}
+function toggleTr() {
+  if (!TR.map) return;
+  TR.on = !TR.on;
+  localStorage.setItem('mr.trOn', TR.on ? '1' : '0');
+  updTrBtn();
+  const keep = { ...Z };
+  base.replaceChildren(makeView(S.cur));
+  shrinkTr(base);
+  Object.assign(Z, keep); applyZoom();
+  toast(TR.on ? T('Traduzione attiva') : T('Testo originale'));
+}
+
+// strato sopra l'immagine di una pagina: stessa posizione dell'immagine (full / l / r)
+function trLayer(p, cls) {
+  const list = TR.on && TR.map && TR.map[p + 1];
+  if (!list || !list.length) return null;
+  const L = el('div', 'trl ' + cls), box = el('div', 'trp');
+  L.dataset.page = p; L.setAttribute('aria-hidden', 'true'); L.lang = TR.lang || 'it';
+  L.append(box);
+  for (const it of list) {
+    const d = el('div', 'trb'), tx = el('span');
+    tx.textContent = it.t; d.append(tx);
+    if (it.k) d.style.setProperty('--k', it.k);
+    if (it.brk) d.classList.add('brk');
+    d._it = it;
+    box.append(d);
+  }
+  fitTr(L);
+  return L;
+}
+// mette il contenitore esattamente dove l'immagine disegna la pagina (object-fit: contain)
+function fitTr(L) {
+  const p = +L.dataset.page, bw = parseFloat(book.style.width) || book.offsetWidth, bh = parseFloat(book.style.height) || book.offsetHeight;
+  if (!bw || !bh || !S.sizes[p]) return;
+  const half = !L.classList.contains('full'), sw = half ? bw / 2 : bw, s = csize(p), a = s.w / s.h;
+  let w = sw, h = sw / a;
+  if (h > bh) { h = bh; w = bh * a; }
+  const x = L.classList.contains('l') ? sw - w : L.classList.contains('r') ? 0 : (sw - w) / 2;
+  const box = L.firstChild;
+  box.style.left = x / sw * 100 + '%'; box.style.width = w / sw * 100 + '%';
+  box.style.top = (bh - h) / 2 / bh * 100 + '%'; box.style.height = h / bh * 100 + '%';
+  // balloon in frazioni della pagina intera: tolgo l'eventuale ritaglio dei margini
+  const c = S.cropOn && S.crop.get(p), cx = c ? c.x : 0, cy = c ? c.y : 0, cw = c ? c.w : 1, ch = c ? c.h : 1;
+  for (const d of box.children) {
+    const it = d._it, [bx, by, bw2, bh2] = it.b;
+    d.style.left = (bx - cx) / cw * 100 + '%'; d.style.top = (by - cy) / ch * 100 + '%';
+    d.style.width = bw2 / cw * 100 + '%'; d.style.height = bh2 / ch * 100 + '%';
+    // carattere legato all'altezza della pagina (unità cqh del contenitore)
+    d.style.setProperty('--fs', ((it.f || 0.011) / ch * 135).toFixed(3));
+  }
+}
+// se il testo italiano non ci sta, rimpicciolisco il carattere (una volta sola per balloon)
+function shrinkTr(root) {
+  const todo = [...root.querySelectorAll('.trb')].filter(d => d._it && !d._it.k);
+  if (!todo.length) return;
+  requestAnimationFrame(() => {
+    for (const d of todo) {
+      if (!d.isConnected || !d.clientHeight) continue;
+      let k = 1;
+      const tx = d.firstChild, over = () => tx.offsetHeight > d.clientHeight + 1 || tx.scrollWidth > tx.clientWidth + 1;
+      while (k > 0.52 && over()) {
+        k = Math.round((k - 0.06) * 100) / 100;
+        d.style.setProperty('--k', k);
+      }
+      // ultima risorsa: meglio andare a capo dentro una parola che scrivere minuscolo
+      if (over()) d.classList.add('brk');
+      d._it.k = k;
+      d._it.brk = d.classList.contains('brk');
+    }
+  });
+}
+
+async function importTr(file) {
+  let doc;
+  try { doc = JSON.parse(await file.text()); } catch { doc = null; }
+  if (!doc || doc.mangareader !== 'traduzione' || !doc.p) { toast(`«${file.name}»: ` + T('non è un file di traduzione di MangaReader')); return; }
+  // a quale volume va: stesso nome del file indicato nella traduzione (o del .json senza «.it»),
+  // altrimenti il manga aperto se ha lo stesso numero di pagine
+  const stem = n => stripExt(n || '').replace(/\.json$/i, '').replace(/\.[a-z]{2}$/i, '').trim().toLowerCase();
+  const want = new Set([stem(doc.file), stem(file.name)].filter(Boolean));
+  let id = null, name = '';
+  try {
+    const all = await Library.list();
+    const hit = all.find(r => want.has(stem(r.name)) && (!doc.pagine || !r.pages || r.pages === doc.pagine));
+    if (hit) { id = hit.id; name = hit.name; }
+  } catch {}
+  if (!id && S.src && (!doc.pagine || doc.pagine === S.sizes.length)) { id = S.id; name = S.name; }
+  if (!id) { toast(T('Non trovo il manga di questa traduzione: aprilo e poi aggiungi di nuovo il file')); return; }
+  const tr = { mangareader: 'traduzione', v: doc.v || 1, lingua: doc.lingua || '', file: doc.file || '', pagine: doc.pagine || 0, p: doc.p };
+  let saved = false;
+  try { if (await Library.get(id)) { await Library.patch(id, { tr }); saved = true; } } catch {}
+  if (!saved) try { localStorage.setItem('mr.tr.' + id, JSON.stringify(tr)); } catch {}
+  if (S.src && S.id === id) {
+    await loadTr(id);
+    TR.on = true; localStorage.setItem('mr.trOn', '1'); updTrBtn();
+    show();
+  }
+  toast(T('Traduzione aggiunta a «{n}»', { n: stripExt(name) }));
+}
 
 // ---------- filtri di lettura: luminosità, luce calda, colori invertiti (valgono ovunque) ----------
 const FKEY = 'mr.filt', FDEF = { bri: 100, warm: 0, inv: false };

@@ -75,6 +75,7 @@
   <div id="book"><div id="base"></div><div id="fx"></div></div>
   <div id="warm"></div>
   <button id="btnZoom">Esci dallo zoom</button>
+  <button id="btnTr" title="Traduzione dei balloon (I)" aria-label="Traduzione dei balloon" aria-pressed="true" hidden><span class="ico">文A</span><span class="txt">Tradotto</span></button>
   <button id="btnPanels" title="Zoom vignetta per vignetta (V)" aria-label="Zoom vignetta per vignetta" aria-pressed="false"><span class="ico">▣</span><span class="txt">Vignette</span></button>
   <div id="filterPop" hidden>
     <div class="frow"><label for="f-bri">Luminosità</label><input id="f-bri" type="range" min="25" max="130" step="1"><span id="f-briV"></span></div>
@@ -206,7 +207,7 @@
 
 <input id="fileDir" type="file" webkitdirectory multiple hidden>
 <input id="fileZip" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
-<input id="file" type="file" accept="application/pdf,.pdf,.cbz,.cbr,.cb7,.zip,.rar,.7z,application/zip,application/x-cbz,application/x-cbr,application/vnd.comicbook+zip,application/vnd.comicbook-rar,application/x-rar-compressed,application/vnd.rar" multiple hidden>
+<input id="file" type="file" accept="application/pdf,.pdf,.cbz,.cbr,.cb7,.zip,.rar,.7z,.json,application/json,application/zip,application/x-cbz,application/x-cbr,application/vnd.comicbook+zip,application/vnd.comicbook-rar,application/x-rar-compressed,application/vnd.rar" multiple hidden>
 <div id="loading">Carico…</div>
 <div id="imp" hidden role="status">
   <div class="imp-top"><b id="impT">Importo…</b><button id="impStop" class="chip" type="button">Ferma</button></div>
