@@ -1,4 +1,4 @@
-# MangaReaderPDF
+# MangaReader
 
 **MangaReader**: lettore di manga da PDF, CBZ, CBR e CB7, installabile come app (PWA): pagine da destra a sinistra, effetto sfoglia, funziona offline.
 
@@ -56,7 +56,7 @@ V vignette · T miniature · B segnalibri · N filtri.
 ## Pubblicarla
 
 È un sito statico, senza build. Per GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*.
-L'app sarà su `https://<utente>.github.io/MangaReaderPDF/` e da lì si installa («Aggiungi a schermata Home» su
+L'app sarà su `https://<utente>.github.io/MangaReader/` e da lì si installa («Aggiungi a schermata Home» su
 telefono/tablet, icona di installazione nella barra degli indirizzi su Chrome/Edge).
 
 Per provarla in locale: `python3 -m http.server` nella cartella e apri `http://localhost:8000`

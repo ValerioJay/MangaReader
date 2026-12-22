@@ -12,7 +12,8 @@
 - Fetch: prima la cache, poi la rete (che aggiorna la cache). Gestisce anche il POST di Condividi (vedi [libreria-import.md](libreria-import.md)).
 
 ## Pubblicazione
-- GitHub Pages dal ramo `main`, cartella principale: https://valeriojay.github.io/MangaReaderPDF/ . Ogni merge su `main` va online in circa un minuto (workflow «pages build and deployment», controllabile dalle Actions).
+- GitHub Pages dal ramo `main`, cartella principale: https://valeriojay.github.io/MangaReader/ . Ogni merge su `main` va online in circa un minuto (workflow «pages build and deployment», controllabile dalle Actions).
+- Il repository si chiamava `MangaReaderPDF` (rinominato il 22 dicembre 2026): il vecchio indirizzo delle pagine non è più pubblicato. Nel codice tutti i percorsi sono relativi (`./`), quindi l'app non dipende dal nome del repository.
 
 ## Flusso di lavoro
 - Si lavora su un ramo e si apre una PR verso `main` con titolo e descrizione in italiano e la versione nel titolo (es. «… (v12)»). Messaggi di commit in italiano.
